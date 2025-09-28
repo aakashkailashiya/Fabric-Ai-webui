@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fabric - AI Integration Framework</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* Dark theme (default) */
+            --bg-gradient-1: #0a0a2a;
+            --bg-gradient-2: #1a1a4a;
+            --bg-gradient-3: #2d2d5a;
+            --text-color: #f0f0f0;
+            --text-secondary: #d0d0f0;
+            --text-muted: #a0a0e0;
+            --primary-color: #6c63ff;
+            --primary-color-hover: #5a52d5;
+            --accent-color: #ff6b6b;
+            --card-bg: rgba(30, 30, 60, 0.7);
+            --card-border: rgba(108, 99, 255, 0.3);
+            --header-bg: rgba(10, 10, 30, 0.8);
+            --code-bg: rgba(10, 10, 20, 0.8);
+            --input-bg: rgba(20, 20, 40, 0.7);
+        }
+        
+        /* Light theme */
+        [data-theme="light"] {
+            --bg-gradient-1: #f0f0f8;
+            --bg-gradient-2: #e0e0f0;
+            --bg-gradient-3: #d0d0e8;
+            --text-color: #333344;
+            --text-secondary: #444455;
+            --text-muted: #555566;
+            --primary-color: #5a52d5;
+            --primary-color-hover: #4a44c9;
+            --accent-color: #e74c4c;
+            --card-bg: rgba(255, 255, 255, 0.7);
+            --card-border: rgba(90, 82, 213, 0.3);
+            --header-bg: rgba(255, 255, 255, 0.8);
+            --code-bg: rgba(240, 240, 250, 0.8);
+            --input-bg: rgba(245, 245, 255, 0.7);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        /* Accessibility */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--bg-gradient-1), var(--bg-gradient-2), var(--bg-gradient-3));
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background 0.5s ease;
+        }
+        
+        header {
+            background: var(--header-bg);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            position: fixed;
+            width: 100%;
+            z-index: 100;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            transition: background 0.3s;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            transition: color 0.3s;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            cursor: pointer;
+            font-size: 1.2rem;
+            margin-left: 1rem;
+            padding: 0.3rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        .theme-toggle:hover {
+            background-color: rgba(108, 99, 255, 0.1);
+            color: var(--primary-color);
+        }
+        
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            z-index: 100;
+        }
+        
+        .hamburger .bar {
+            display: block;
+            width: 25px;
+            height: 3px;
+            margin: 5px auto;
+            background-color: var(--text-color);
+            transition: all 0.3s ease-in-out;
+        }
+        
+        .hero {
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            transition: background 0.3s;
+        }
+        
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+            color: var(--text-secondary);
+            transition: color 0.3s;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--primary-color), var(--primary-color-hover));
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin: 0.5rem;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(108, 99, 255, 0.3);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            transition: border-color 0.3s, color 0.3s, transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(108, 99, 255, 0.1);
+        }
+        
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            transition: color 0.3s;
+        }
+        
+        .section-title p {
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto;
+            transition: color 0.3s;
+        }
+        
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: transform 0.3s, background 0.3s, border-color 0.3s;
+            border: 1px solid var(--card-border);
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        .card i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            transition: color 0.3s;
+        }
+        
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-color);
+            transition: color 0.3s;
+        }
+        
+        .features {
+            background: rgba(15, 15, 35, 0.5);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-top: 2rem;
+        }
+        
+        .feature {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+        }
+        
+        .feature-icon {
+            background: rgba(108, 99, 255, 0.2);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .feature-icon i {
+            font-size: 1.8rem;
+            color: #6c63ff;
+        }
+        
+        .feature-content h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.4rem;
+        }
+        
+        .examples {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .example {
+            background: rgba(40, 40, 80, 0.5);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid #6c63ff;
+        }
+        
+        footer {
+            background: rgba(10, 10, 30, 0.9);
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+        
+        .footer-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .footer-links a {
+            color: #a0a0e0;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: #6c63ff;
+        }
+        
+        .socials {
+            margin-top: 2rem;
+        }
+        
+        .socials a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: rgba(108, 99, 255, 0.2);
+            border-radius: 50%;
+            color: #6c63ff;
+            line-height: 40px;
+            margin: 0 0.5rem;
+            transition: background 0.3s, transform 0.3s;
+        }
+        
+        .socials a:hover {
+            background: rgba(108, 99, 255, 0.3);
+            transform: translateY(-5px);
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                left: -100%;
+                top: 0;
+                flex-direction: column;
+                background-color: rgba(10, 10, 30, 0.95);
+                width: 100%;
+                height: 100vh;
+                z-index: 90;
+                text-align: center;
+                justify-content: center;
+                transition: 0.3s;
+                padding-top: 60px;
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links a {
+                margin: 1.5rem 0;
+                font-size: 1.2rem;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+            
+            .hamburger.active .bar:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+            }
+            
+            .hamburger.active .bar:nth-child(2) {
+                opacity: 0;
+            }
+            
+            .hamburger.active .bar:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .feature {
+                flex-direction: column;
+            }
+            
+            .feature-icon {
+                margin-bottom: 1rem;
+            }
+        }
+        
+        .terminal {
+            background: #1e1e2e;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+        
+        .terminal-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .terminal-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        
+        .terminal-dot.red { background: #ff5f56; }
+        .terminal-dot.yellow { background: #ffbd2e; }
+        .terminal-dot.green { background: #27c93f; }
+        
+        .terminal-content {
+            color: #a0a0e0;
+            line-height: 1.6;
+        }
+        
+        .terminal-content .command { color: #6c63ff; }
+        .terminal-content .comment { color: #5a5773; }
+        
+        /* Pattern Selector Styles */
+        .pattern-selector {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-top: 3rem;
+            border: 1px solid var(--card-border);
+        }
+        
+        .pattern-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .pattern-header h3 {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            transition: color 0.3s;
+        }
+        
+        .pattern-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .pattern-card {
+            background: rgba(40, 40, 80, 0.5);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary-color);
+            cursor: pointer;
+            transition: transform 0.3s, background 0.3s, border-color 0.3s;
+        }
+        
+        .pattern-card:hover {
+            transform: translateY(-5px);
+            background: rgba(60, 60, 100, 0.5);
+        }
+        
+        .pattern-card.active {
+            background: rgba(108, 99, 255, 0.2);
+            border-left: 4px solid var(--accent-color);
+        }
+        
+        .pattern-input {
+            margin-top: 2rem;
+        }
+        
+        .pattern-input textarea {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 10px;
+            background: var(--input-bg);
+            color: var(--text-color);
+            border: 1px solid var(--card-border);
+            min-height: 150px;
+            margin-bottom: 1rem;
+            transition: background 0.3s, color 0.3s, border-color 0.3s;
+        }
+        
+        .pattern-input button {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 20px;
+            background: var(--primary-color);
+            color: white;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-weight: 600;
+        }
+        
+        .pattern-input button:hover {
+            background: var(--primary-color-hover);
+        }
+        
+        .pattern-output {
+            margin-top: 2rem;
+            background: var(--input-bg);
+            padding: 1.5rem;
+            border-radius: 10px;
+            min-height: 150px;
+            max-height: 300px;
+            overflow-y: auto;
+            transition: background 0.3s;
+        }
+        
+        /* Markdown styling */
+        .pattern-output h1 {
+            font-size: 1.8rem;
+            margin: 1.5rem 0 1rem;
+            color: var(--primary-color);
+            border-bottom: 1px solid var(--card-border);
+            padding-bottom: 0.5rem;
+            transition: color 0.3s, border-color 0.3s;
+        }
+        
+        .pattern-output h2 {
+            font-size: 1.5rem;
+            margin: 1.2rem 0 0.8rem;
+            color: var(--primary-color);
+            transition: color 0.3s;
+        }
+        
+        .pattern-output h3 {
+            font-size: 1.3rem;
+            margin: 1rem 0 0.6rem;
+            color: var(--text-muted);
+            transition: color 0.3s;
+        }
+        
+        .pattern-output ul, .pattern-output ol {
+            margin: 1rem 0;
+            padding-left: 2rem;
+        }
+        
+        .pattern-output li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .pattern-output blockquote {
+            border-left: 3px solid var(--primary-color);
+            padding-left: 1rem;
+            margin: 1rem 0;
+            color: var(--text-muted);
+            font-style: italic;
+            transition: color 0.3s, border-color 0.3s;
+        }
+        
+        .pattern-output .code-block {
+            background: var(--code-bg);
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 1rem 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            transition: background 0.3s;
+        }
+        
+        .pattern-output .inline-code {
+            background: var(--code-bg);
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            transition: background 0.3s;
+        }
+        
+        .pattern-output a {
+            color: var(--primary-color);
+            text-decoration: none;
+            border-bottom: 1px dotted var(--primary-color);
+            transition: border-bottom 0.3s, color 0.3s;
+        }
+        
+        .pattern-output a:hover {
+            color: var(--accent-color);
+            border-bottom: 1px solid var(--accent-color);
+        }
+        
+        .pattern-output hr {
+            border: none;
+            height: 1px;
+            background: var(--card-border);
+            margin: 1.5rem 0;
+            transition: background 0.3s;
+        }
+        
+        .typing-indicator {
+            display: none;
+            padding: 0.8rem;
+            color: #a0a0e0;
+            font-style: italic;
+        }
+        
+        .typing-indicator.active {
+            display: block;
+        }
+        
+        /* New styles for pattern controls */
+        .pattern-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 10px;
+            transition: background 0.3s;
+        }
+        
+        .control-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .control-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-muted);
+            transition: color 0.3s;
+        }
+        
+        .fabric-select, .fabric-input {
+            width: 100%;
+            padding: 0.8rem;
+            background: var(--input-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 5px;
+            color: var(--text-color);
+            font-size: 1rem;
+            transition: background 0.3s, color 0.3s, border-color 0.3s;
+        }
+        
+        .fabric-select option {
+            background: var(--input-bg);
+            color: var(--text-color);
+        }
+        
+        .pattern-details {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+            border-left: 4px solid var(--primary-color);
+            transition: background 0.3s, border-color 0.3s;
+        }
+        
+        .pattern-details h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            transition: color 0.3s;
+        }
+        
+        .pattern-loading {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            transition: color 0.3s;
+        }
+        
+        /* Pattern grid improvements */
+        .pattern-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 0.5rem;
+        }
+        
+        /* Scrollbar styling */
+        .pattern-grid::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .pattern-grid::-webkit-scrollbar-track {
+            background: var(--card-bg);
+            border-radius: 10px;
+            transition: background 0.3s;
+        }
+        
+        .pattern-grid::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            opacity: 0.5;
+            border-radius: 10px;
+            transition: background 0.3s;
+        }
+        
+        .pattern-grid::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-color-hover);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-layer-group"></i> Fabric
+            </div>
+            
+            <div class="nav-links" id="navLinks">
+                <a href="#about">About</a>
+                <a href="#features">Features</a>
+                <a href="#examples">Examples</a>
+                <a href="#patterns">Try Patterns</a>
+                <a href="#github">GitHub</a>
+                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark/light mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+            
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Augment Human Capabilities with AI</h1>
+        <p>An open-source framework for integrating AI into everyday workflows through structured, crowdsourced prompts</p>
+        <div>
+            <a href="#github" class="btn">Get Started</a>
+            <a href="#patterns" class="btn btn-secondary">Try Fabric Patterns</a>
+        </div>
+    </section>
+
+  
+  
+
+   
+    <section id="patterns">
+        <div class="section-title">
+            <h2>Fabric Patterns</h2>
+            <p>Select a pattern, strategy, and provide input to see Fabric in action</p>
+        </div>
+        
+        <div class="pattern-selector">
+            <div class="pattern-controls">
+                <div class="control-group">
+                    <label for="pattern-select">Pattern:</label>
+                    <select id="pattern-select" class="fabric-select" aria-label="Select a pattern">
+                        <option value="">Select a pattern...</option>
+                        <!-- Patterns will be loaded dynamically -->
+                    </select>
+                </div>
+                
+                <div class="control-group">
+                    <label for="strategy-select">Strategy:</label>
+                    <select id="strategy-select" class="fabric-select" aria-label="Select a strategy">
+                        <option value="">Select a strategy (optional)...</option>
+                        <!-- Strategies will be loaded dynamically -->
+                    </select>
+                </div>
+                
+                <div class="control-group search-box">
+                    <label for="pattern-search" class="sr-only">Search patterns</label>
+                    <input type="text" id="pattern-search" placeholder="Search patterns..." class="fabric-input" aria-label="Search patterns">
+                </div>
+            </div>
+            
+            <div class="pattern-grid" id="pattern-grid">
+                <!-- Pattern cards will be loaded dynamically -->
+                <div class="pattern-loading">Loading patterns...</div>
+            </div>
+            
+            <div class="pattern-details" id="pattern-details">
+                <h3 id="selected-pattern-name">No Pattern Selected</h3>
+                <p id="selected-pattern-description">Select a pattern to see its description</p>
+            </div>
+            
+            <div class="pattern-input">
+            <label for="pattern-input" class="sr-only">Enter your input for the selected pattern</label>
+            <textarea id="pattern-input" placeholder="Enter your input here..." aria-describedby="pattern-description"></textarea>
+            <button id="execute-pattern" disabled aria-label="Execute selected pattern">Execute Pattern</button>
+        </div>
+            
+            <div class="typing-indicator" id="typing-indicator">
+                Fabric is processing your request...
+            </div>
+            
+            <div class="pattern-output" id="pattern-output">
+                Output will appear here...
+            </div>
+        </div>
+    </section>
+
+   
+
+    <footer>
+        <div class="footer-content">
+            <div class="logo">
+                <i class="fas fa-project-diagram"></i>
+                <span>Fabric</span>
+            </div>
+            <p>Augmenting human capabilities with AI</p>
+            
+            <div class="footer-links">
+                <a href="#about">About</a>
+                <a href="#features">Features</a>
+                <a href="#examples">Examples</a>
+                <a href="#patterns">Try Patterns</a>
+                <a href="#github">GitHub</a>
+            </div>
+            
+            <div class="socials">
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-discord"></i></a>
+                <a href="#"><i class="fas fa-envelope"></i></a>
+            </div>
+            
+           
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        
+        hamburger.addEventListener('click', () => {
+            const isExpanded = hamburger.getAttribute('aria-expanded') === 'true';
+            hamburger.setAttribute('aria-expanded', !isExpanded);
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+        
+        // Theme toggle functionality
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = themeToggle.querySelector('i');
+        
+        // Check for saved theme preference or use default
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        
+        // Update icon based on current theme
+        if (savedTheme === 'light') {
+            themeIcon.classList.remove('fa-moon');
+            themeIcon.classList.add('fa-sun');
+        }
+        
+        // Toggle theme when button is clicked
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            // Update theme attribute
+            document.documentElement.setAttribute('data-theme', newTheme);
+            
+            // Save preference to localStorage
+            localStorage.setItem('theme', newTheme);
+            
+            // Update icon
+            if (newTheme === 'light') {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+            } else {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+            }
+        });
+        
+        // Close mobile menu when a link is clicked
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.setAttribute('aria-expanded', 'false');
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+        
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!hamburger.contains(e.target) && !navLinks.contains(e.target) && navLinks.classList.contains('active')) {
+                hamburger.setAttribute('aria-expanded', 'false');
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+            }
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Pattern and strategy selection functionality
+        const patternGrid = document.getElementById('pattern-grid');
+        const patternSelect = document.getElementById('pattern-select');
+        const strategySelect = document.getElementById('strategy-select');
+        const patternSearch = document.getElementById('pattern-search');
+        const patternInput = document.getElementById('pattern-input');
+        const executeButton = document.getElementById('execute-pattern');
+        const patternOutput = document.getElementById('pattern-output');
+        const typingIndicator = document.getElementById('typing-indicator');
+        const selectedPatternName = document.getElementById('selected-pattern-name');
+        const selectedPatternDescription = document.getElementById('selected-pattern-description');
+        
+        let patterns = [];
+        let strategies = [];
+        let selectedPattern = null;
+        let selectedStrategy = null;
+        
+        // Load patterns from the server
+        function loadPatterns() {
+            fetch('/patterns')
+                .then(response => response.json())
+                .then(data => {
+                    patterns = data.patterns;
+                    
+                    // Remove loading message
+                    patternGrid.innerHTML = '';
+                    
+                    // Populate pattern select dropdown
+                    patterns.forEach(pattern => {
+                        const option = document.createElement('option');
+                        option.value = pattern.id;
+                        option.textContent = pattern.name;
+                        patternSelect.appendChild(option);
+                        
+                        // Create pattern card
+                        const card = document.createElement('div');
+                        card.className = 'pattern-card';
+                        card.setAttribute('data-pattern', pattern.id);
+                        card.innerHTML = `
+                            <h4>${pattern.name}</h4>
+                            <p>${pattern.description.substring(0, 100)}${pattern.description.length > 100 ? '...' : ''}</p>
+                        `;
+                        
+                        // Add click event to card
+                        card.addEventListener('click', () => selectPattern(pattern.id));
+                        
+                        patternGrid.appendChild(card);
+                    });
+                })
+                .catch(error => {
+                    console.error('Error loading patterns:', error);
+                    patternGrid.innerHTML = '<div class="pattern-loading">Error loading patterns. Please check if the server is running.</div>';
+                });
+        }
+        
+        // Load strategies from the server
+        function loadStrategies() {
+            fetch('/strategies')
+                .then(response => response.json())
+                .then(data => {
+                    strategies = data.strategies;
+                    
+                    // Populate strategy select dropdown
+                    strategies.forEach(strategy => {
+                        const option = document.createElement('option');
+                        option.value = strategy.id;
+                        option.textContent = strategy.name;
+                        strategySelect.appendChild(option);
+                    });
+                })
+                .catch(error => {
+                    console.error('Error loading strategies:', error);
+                });
+        }
+        
+        // Select a pattern
+        function selectPattern(patternId) {
+            selectedPattern = patternId;
+            
+            // Update dropdown
+            patternSelect.value = patternId;
+            
+            // Update pattern cards
+            document.querySelectorAll('.pattern-card').forEach(card => {
+                if (card.getAttribute('data-pattern') === patternId) {
+                    card.classList.add('active');
+                } else {
+                    card.classList.remove('active');
+                }
+            });
+            
+            // Update pattern details
+            const pattern = patterns.find(p => p.id === patternId);
+            if (pattern) {
+                selectedPatternName.textContent = pattern.name;
+                selectedPatternDescription.textContent = pattern.description;
+            }
+            
+            // Update input placeholder
+            updateInputPlaceholder();
+            
+            // Enable execute button
+            executeButton.disabled = false;
+        }
+        
+        // Update input placeholder based on selected pattern
+        function updateInputPlaceholder() {
+            if (!selectedPattern) return;
+            
+            const pattern = patterns.find(p => p.id === selectedPattern);
+            if (pattern) {
+                patternInput.placeholder = `Enter input for ${pattern.name}...`;
+            } else {
+                patternInput.placeholder = 'Enter your input here...';
+            }
+        }
+        
+        // Filter patterns based on search input
+        patternSearch.addEventListener('input', () => {
+            const searchTerm = patternSearch.value.toLowerCase();
+            
+            document.querySelectorAll('.pattern-card').forEach(card => {
+                const patternId = card.getAttribute('data-pattern');
+                const pattern = patterns.find(p => p.id === patternId);
+                
+                if (pattern) {
+                    const nameMatch = pattern.name.toLowerCase().includes(searchTerm);
+                    const descMatch = pattern.description.toLowerCase().includes(searchTerm);
+                    
+                    if (nameMatch || descMatch) {
+                        card.style.display = '';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                }
+            });
+        });
+        
+        // Pattern select dropdown change event
+        patternSelect.addEventListener('change', () => {
+            if (patternSelect.value) {
+                selectPattern(patternSelect.value);
+            } else {
+                // Reset selection
+                selectedPattern = null;
+                document.querySelectorAll('.pattern-card').forEach(card => {
+                    card.classList.remove('active');
+                });
+                selectedPatternName.textContent = 'No Pattern Selected';
+                selectedPatternDescription.textContent = 'Select a pattern to see its description';
+                executeButton.disabled = true;
+            }
+        });
+        
+        // Strategy select dropdown change event
+        strategySelect.addEventListener('change', () => {
+            selectedStrategy = strategySelect.value;
+        });
+        
+        // Execute pattern when button is clicked
+        executeButton.addEventListener('click', () => {
+            if (!selectedPattern) {
+                patternOutput.textContent = 'Please select a pattern first.';
+                return;
+            }
+            
+            const inputText = patternInput.value.trim();
+            if (!inputText) {
+                patternOutput.textContent = 'Please provide some input.';
+                return;
+            }
+            
+            // Show typing indicator
+            typingIndicator.classList.add('active');
+            patternOutput.textContent = '';
+            
+            // Execute the pattern
+            executePattern(selectedPattern, selectedStrategy, inputText);
+        });
+        
+        // Execute pattern function
+        function executePattern(pattern, strategy, input) {
+            // Prepare form data
+            const formData = new FormData();
+            formData.append('user_input', input);
+            formData.append('pattern', pattern);
+            if (strategy) {
+                formData.append('strategy', strategy);
+            }
+            
+            // Send the request to the backend
+            fetch('/ask', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                // Hide typing indicator
+                typingIndicator.classList.remove('active');
+                
+                // Display the output
+                patternOutput.innerHTML = formatOutput(data.answer);
+            })
+            .catch(error => {
+                // Hide typing indicator
+                typingIndicator.classList.remove('active');
+                
+                // Show error message
+                patternOutput.textContent = 'Error: Unable to process your request. Please check if the AI server is running.';
+                console.error('Error:', error);
+            });
+        }
+        
+        // Format output with enhanced markdown support
+        function formatOutput(text) {
+            if (!text) return '';
+            
+            // Process code blocks first (```) - syntax highlighting could be added here
+            text = text.replace(/```([\s\S]*?)```/g, '<pre class="code-block"><code>$1</code></pre>');
+            
+            // Process inline code (`) 
+            text = text.replace(/`([^`]+)`/g, '<code class="inline-code">$1</code>');
+            
+            // Process headers
+            text = text.replace(/^### (.*?)$/gm, '<h3>$1</h3>');
+            text = text.replace(/^## (.*?)$/gm, '<h2>$1</h2>');
+            text = text.replace(/^# (.*?)$/gm, '<h1>$1</h1>');
+            
+            // Process lists
+            text = text.replace(/^\s*\* (.*?)$/gm, '<li>$1</li>');
+            text = text.replace(/^\s*- (.*?)$/gm, '<li>$1</li>');
+            text = text.replace(/^\s*\d+\. (.*?)$/gm, '<li>$1</li>');
+            
+            // Wrap adjacent list items in <ul> or <ol>
+            text = text.replace(/(<li>.*?<\/li>)\s*\n\s*(<li>)/g, '$1$2');
+            text = text.replace(/(<li>.*?<\/li>)(?!\s*<li>)/g, '<ul>$1</ul>');
+            
+            // Process blockquotes
+            text = text.replace(/^> (.*?)$/gm, '<blockquote>$1</blockquote>');
+            
+            // Process horizontal rules
+            text = text.replace(/^---+$/gm, '<hr>');
+            
+            // Process links
+            text = text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+            
+            // Convert bold markdown
+            text = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            
+            // Convert italic markdown
+            text = text.replace(/\*(.*?)\*/g, '<em>$1</em>');
+            
+            // Convert line breaks to <br> (do this last to avoid interfering with other markdown)
+            text = text.replace(/\n/g, '<br>');
+            
+            return text;
+        }
+        
+        // Allow Enter key to execute pattern (but allow Shift+Enter for new lines)
+        patternInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                executeButton.click();
+            }
+        });
+        
+        // Load patterns and strategies immediately
+        loadPatterns();
+        loadStrategies();
+    </script>
+</body>
+</html>

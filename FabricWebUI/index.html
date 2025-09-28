@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fabric + PAI - AI Integration Framework</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0a0a2a, #1a1a4a, #2d2d5a);
+            color: #f0f0f0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        header {
+            background: rgba(10, 10, 30, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            position: fixed;
+            width: 100%;
+            z-index: 100;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #6c63ff;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            color: #f0f0f0;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #6c63ff;
+        }
+        
+        .hero {
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(90deg, #6c63ff, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+            color: #d0d0f0;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(90deg, #6c63ff, #4a44c9);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin: 0.5rem;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(108, 99, 255, 0.3);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid #6c63ff;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(108, 99, 255, 0.1);
+        }
+        
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #6c63ff;
+        }
+        
+        .section-title p {
+            color: #a0a0e0;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .card {
+            background: rgba(30, 30, 60, 0.7);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: transform 0.3s;
+            border: 1px solid rgba(108, 99, 255, 0.3);
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        .card i {
+            font-size: 3rem;
+            color: #6c63ff;
+            margin-bottom: 1.5rem;
+        }
+        
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .features {
+            background: rgba(15, 15, 35, 0.5);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-top: 2rem;
+        }
+        
+        .feature {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+        }
+        
+        .feature-icon {
+            background: rgba(108, 99, 255, 0.2);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .feature-icon i {
+            font-size: 1.8rem;
+            color: #6c63ff;
+        }
+        
+        .feature-content h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.4rem;
+        }
+        
+        .examples {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .example {
+            background: rgba(40, 40, 80, 0.5);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid #6c63ff;
+        }
+        
+        footer {
+            background: rgba(10, 10, 30, 0.9);
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+        
+        .footer-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .footer-links a {
+            color: #a0a0e0;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: #6c63ff;
+        }
+        
+        .socials {
+            margin-top: 2rem;
+        }
+        
+        .socials a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: rgba(108, 99, 255, 0.2);
+            border-radius: 50%;
+            color: #6c63ff;
+            line-height: 40px;
+            margin: 0 0.5rem;
+            transition: background 0.3s, transform 0.3s;
+        }
+        
+        .socials a:hover {
+            background: rgba(108, 99, 255, 0.3);
+            transform: translateY(-5px);
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .feature {
+                flex-direction: column;
+            }
+            
+            .feature-icon {
+                margin-bottom: 1rem;
+            }
+        }
+        
+        .terminal {
+            background: #1e1e2e;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+        
+        .terminal-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .terminal-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        
+        .terminal-dot.red { background: #ff5f56; }
+        .terminal-dot.yellow { background: #ffbd2e; }
+        .terminal-dot.green { background: #27c93f; }
+        
+        .terminal-content {
+            color: #a0a0e0;
+            line-height: 1.6;
+        }
+        
+        .terminal-content .command { color: #6c63ff; }
+        .terminal-content .comment { color: #5a5773; }
+        
+        /* Pattern Selector Styles */
+        .pattern-selector {
+            background: rgba(30, 30, 60, 0.7);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-top: 3rem;
+            border: 1px solid rgba(108, 99, 255, 0.3);
+        }
+        
+        .pattern-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .pattern-header h3 {
+            font-size: 1.8rem;
+            color: #6c63ff;
+        }
+        
+        .pattern-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .pattern-card {
+            background: rgba(40, 40, 80, 0.5);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid #6c63ff;
+            cursor: pointer;
+            transition: transform 0.3s, background 0.3s;
+        }
+        
+        .pattern-card:hover {
+            transform: translateY(-5px);
+            background: rgba(60, 60, 100, 0.5);
+        }
+        
+        .pattern-card.active {
+            background: rgba(108, 99, 255, 0.2);
+            border-left: 4px solid #ff6b6b;
+        }
+        
+        .pattern-input {
+            margin-top: 2rem;
+        }
+        
+        .pattern-input textarea {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 10px;
+            background: rgba(20, 20, 40, 0.7);
+            color: white;
+            border: 1px solid rgba(108, 99, 255, 0.3);
+            min-height: 150px;
+            margin-bottom: 1rem;
+        }
+        
+        .pattern-input button {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 20px;
+            background: #6c63ff;
+            color: white;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-weight: 600;
+        }
+        
+        .pattern-input button:hover {
+            background: #5a52d5;
+        }
+        
+        .pattern-output {
+            margin-top: 2rem;
+            background: rgba(20, 20, 40, 0.7);
+            padding: 1.5rem;
+            border-radius: 10px;
+            min-height: 150px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .typing-indicator {
+            display: none;
+            padding: 0.8rem;
+            color: #a0a0e0;
+            font-style: italic;
+        }
+        
+        .typing-indicator.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-project-diagram"></i>
+                <span>Fabric + PAI</span>
+            </div>
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#features">Features</a>
+                <a href="#examples">Examples</a>
+                <a href="#patterns">Try Patterns</a>
+                <a href="#github">GitHub</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Augment Human Capabilities with AI</h1>
+        <p>Fabric + PAI: An open-source framework combining AI integration patterns with Personal AI Infrastructure for life orchestration</p>
+        <div>
+            <a href="#github" class="btn">Get Started</a>
+            <a href="#patterns" class="btn btn-secondary">Try Fabric Patterns</a>
+        </div>
+    </section>
+
+  
+  
+
+   
+    <section id="patterns">
+        <div class="section-title">
+            <h2>Fabric & PAI Patterns</h2>
+            <p>Select a pattern and provide input to see Fabric and PAI in action</p>
+        </div>
+        
+        <div class="pattern-selector">
+          
+            
+            <div class="pattern-grid" id="pattern-grid">
+                <div class="pattern-card" data-pattern="extract_insights">
+                    <h4>Extract Insights</h4>
+                    <p>Extract key insights from text, videos, or podcasts</p>
+                </div>
+                
+                <div class="pattern-card" data-pattern="explain_code">
+                    <h4>Explain Code</h4>
+                    <p>Get explanations for code snippets</p>
+                </div>
+                
+                <div class="pattern-card" data-pattern="summarize">
+                    <h4>Summarize</h4>
+                    <p>Condense long content into key points</p>
+                </div>
+                
+                <div class="pattern-card" data-pattern="analyze_sentiment">
+                    <h4>Analyze Sentiment</h4>
+                    <p>Determine the emotional tone of text</p>
+                </div>
+                
+                <div class="pattern-card" data-pattern="improve_writing">
+                    <h4>Improve Writing</h4>
+                    <p>Enhance clarity and style of written content</p>
+                </div>
+                
+                <div class="pattern-card" data-pattern="generate_ideas">
+                    <h4>Generate Ideas</h4>
+                    <p>Brainstorm creative ideas on any topic</p>
+                </div>
+                
+                <!-- PAI-specific patterns -->
+                <div class="pattern-card" data-pattern="pai_life_management">
+                    <h4>PAI Life Management</h4>
+                    <p>Personal AI infrastructure for life orchestration</p>
+                </div>
+                
+                <div class="pattern-card" data-pattern="pai_research_assistant">
+                    <h4>PAI Research Assistant</h4>
+                    <p>Deep information synthesis and analysis</p>
+                </div>
+                
+                <div class="pattern-card" data-pattern="pai_health_monitoring">
+                    <h4>PAI Health Monitoring</h4>
+                    <p>Wellness and medical data analysis</p>
+                </div>
+                
+                <div class="pattern-card" data-pattern="pai_financial_analysis">
+                    <h4>PAI Financial Analysis</h4>
+                    <p>Financial tracking and investment insights</p>
+                </div>
+                
+                <div class="pattern-card" data-pattern="pai_goal_tracking">
+                    <h4>PAI Goal Tracking</h4>
+                    <p>Objectives and progress monitoring</p>
+                </div>
+                
+                <div class="pattern-card" data-pattern="pai_content_creation">
+                    <h4>PAI Content Creation</h4>
+                    <p>AI-powered content generation pipeline</p>
+                </div>
+            </div>
+            
+            <div class="pattern-input">
+                <textarea id="pattern-input" placeholder="Enter your input here..."></textarea>
+                <button id="execute-pattern">Execute Pattern</button>
+            </div>
+            
+            <div class="typing-indicator" id="typing-indicator">
+                Fabric is processing your request...
+            </div>
+            
+            <div class="pattern-output" id="pattern-output">
+                Output will appear here...
+            </div>
+        </div>
+    </section>
+
+   
+
+    <footer>
+        <div class="footer-content">
+            <div class="logo">
+                <i class="fas fa-project-diagram"></i>
+                <span>Fabric + PAI</span>
+            </div>
+            <p>Augmenting human capabilities with AI</p>
+            
+            <div class="footer-links">
+                <a href="#about">About</a>
+                <a href="#features">Features</a>
+                <a href="#examples">Examples</a>
+                <a href="#patterns">Try Patterns</a>
+                <a href="#github">GitHub</a>
+            </div>
+            
+            <div class="socials">
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-discord"></i></a>
+                <a href="#"><i class="fas fa-envelope"></i></a>
+            </div>
+            
+           
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Pattern selection functionality
+        const patternCards = document.querySelectorAll('.pattern-card');
+        const patternInput = document.getElementById('pattern-input');
+        const executeButton = document.getElementById('execute-pattern');
+        const patternOutput = document.getElementById('pattern-output');
+        const typingIndicator = document.getElementById('typing-indicator');
+        
+        let selectedPattern = null;
+        
+        // Add click event to pattern cards
+        patternCards.forEach(card => {
+            card.addEventListener('click', () => {
+                // Remove active class from all cards
+                patternCards.forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked card
+                card.classList.add('active');
+                
+                // Set selected pattern
+                selectedPattern = card.getAttribute('data-pattern');
+                
+                // Update input placeholder based on pattern
+                updateInputPlaceholder();
+            });
+        });
+        
+        // Update input placeholder based on selected pattern
+        function updateInputPlaceholder() {
+            if (!selectedPattern) return;
+            
+            const placeholders = {
+                'extract_insights': 'Paste text or enter a URL to extract insights from...',
+                'explain_code': 'Paste your code snippet here...',
+                'summarize': 'Paste the content you want to summarize...',
+                'analyze_sentiment': 'Enter text to analyze its sentiment...',
+                'improve_writing': 'Paste the text you want to improve...',
+                'generate_ideas': 'Enter a topic to generate ideas about...',
+                'pai_life_management': 'Describe your life goals, current projects, or areas you want to optimize...',
+                'pai_research_assistant': 'Enter your research topic, question, or area of interest...',
+                'pai_health_monitoring': 'Share health data, symptoms, or wellness goals...',
+                'pai_financial_analysis': 'Describe your financial situation, goals, or investment questions...',
+                'pai_goal_tracking': 'Share your objectives, progress updates, or goal-related questions...',
+                'pai_content_creation': 'Describe the content you want to create, target audience, or content strategy...'
+            };
+            
+            patternInput.placeholder = placeholders[selectedPattern] || 'Enter your input here...';
+        }
+        
+        // Execute pattern when button is clicked
+        executeButton.addEventListener('click', () => {
+            if (!selectedPattern) {
+                patternOutput.textContent = 'Please select a pattern first.';
+                return;
+            }
+            
+            const inputText = patternInput.value.trim();
+            if (!inputText) {
+                patternOutput.textContent = 'Please provide some input.';
+                return;
+            }
+            
+            // Show typing indicator
+            typingIndicator.classList.add('active');
+            patternOutput.textContent = '';
+            
+            // Execute the pattern
+            executePattern(selectedPattern, inputText);
+        });
+        
+        // Execute pattern function
+        function executePattern(pattern, input) {
+            // Create the prompt based on the selected pattern
+            let prompt = '';
+            
+            switch(pattern) {
+                case 'extract_insights':
+                    prompt = `Extract the key insights from the following text. Focus on the main ideas, important findings, and actionable takeaways:\n\n${input}`;
+                    break;
+                case 'explain_code':
+                    prompt = `Explain the following code snippet. Describe what it does, how it works, and any important details:\n\n${input}`;
+                    break;
+                case 'summarize':
+                    prompt = `Summarize the following text. Provide a concise overview that captures the main points:\n\n${input}`;
+                    break;
+                case 'analyze_sentiment':
+                    prompt = `Analyze the sentiment of the following text. Determine if it's positive, negative, or neutral, and explain why:\n\n${input}`;
+                    break;
+                case 'improve_writing':
+                    prompt = `Improve the following text. Enhance its clarity, coherence, and style while preserving the original meaning:\n\n${input}`;
+                    break;
+                case 'generate_ideas':
+                    prompt = `Generate creative ideas about the following topic. Provide a diverse set of suggestions and approaches:\n\n${input}`;
+                    break;
+                case 'pai_life_management':
+                    prompt = `As a Personal AI Infrastructure (PAI) assistant, help orchestrate life management. Analyze the following input and provide structured recommendations for optimizing personal and professional workflows, goal setting, and life organization:\n\n${input}`;
+                    break;
+                case 'pai_research_assistant':
+                    prompt = `As a PAI Research Assistant, perform deep information synthesis. Analyze the following research topic and provide comprehensive insights, key findings, and actionable research directions:\n\n${input}`;
+                    break;
+                case 'pai_health_monitoring':
+                    prompt = `As a PAI Health Monitoring assistant, analyze the following health information and provide insights on wellness optimization, health trends, and recommendations for improvement:\n\n${input}`;
+                    break;
+                case 'pai_financial_analysis':
+                    prompt = `As a PAI Financial Analysis assistant, analyze the following financial information and provide insights on budgeting, investment strategies, and financial optimization:\n\n${input}`;
+                    break;
+                case 'pai_goal_tracking':
+                    prompt = `As a PAI Goal Tracking assistant, analyze the following objectives and provide structured progress tracking, milestone recommendations, and optimization strategies:\n\n${input}`;
+                    break;
+                case 'pai_content_creation':
+                    prompt = `As a PAI Content Creation assistant, analyze the following content requirements and provide a comprehensive content strategy, creation pipeline, and optimization recommendations:\n\n${input}`;
+                    break;
+                default:
+                    prompt = input;
+            }
+            
+            // Send the request to the backend
+            fetch('/ask', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: 'user_input=' + encodeURIComponent(prompt)
+            })
+            .then(response => response.json())
+            .then(data => {
+                // Hide typing indicator
+                typingIndicator.classList.remove('active');
+                
+                // Display the output
+                patternOutput.textContent = data.answer;
+            })
+            .catch(error => {
+                // Hide typing indicator
+                typingIndicator.classList.remove('active');
+                
+                // Show error message
+                patternOutput.textContent = 'Error: Unable to process your request. Please check if the AI server is running.';
+                console.error('Error:', error);
+            });
+        }
+        
+        // Allow Enter key to execute pattern (but allow Shift+Enter for new lines)
+        patternInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                executeButton.click();
+            }
+        });
+    </script>
+</body>
+</html>
